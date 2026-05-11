@@ -1,0 +1,246 @@
+/*
+ * Design Reminder: Neo-Brutalist Academic Lab
+ * Global styling must support an asymmetric research desk aesthetic:
+ * warm paper surfaces, graphite ink, hard black borders, cobalt/lime signals,
+ * mono labels, tactile shadows, and restrained motion.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --lab-paper: #f6f0e4;
+  --lab-paper-deep: #efe6d7;
+  --lab-ink: #111111;
+  --lab-blue: #2557ff;
+  --lab-lime: #b8f11f;
+  --lab-line: #1a1a1a;
+  --primary: oklch(0.48 0.245 264);
+  --primary-foreground: oklch(0.985 0.02 96);
+  --sidebar-primary: oklch(0.48 0.245 264);
+  --sidebar-primary-foreground: oklch(0.985 0.02 96);
+  --chart-1: oklch(0.48 0.245 264);
+  --chart-2: oklch(0.82 0.21 126);
+  --chart-3: oklch(0.3 0.02 80);
+  --chart-4: oklch(0.7 0.16 75);
+  --chart-5: oklch(0.52 0.18 28);
+  --radius: 0.18rem;
+  --background: oklch(0.955 0.025 86);
+  --foreground: oklch(0.18 0.01 75);
+  --card: oklch(0.985 0.015 86);
+  --card-foreground: oklch(0.18 0.01 75);
+  --popover: oklch(0.985 0.015 86);
+  --popover-foreground: oklch(0.18 0.01 75);
+  --secondary: oklch(0.92 0.028 84);
+  --secondary-foreground: oklch(0.22 0.012 75);
+  --muted: oklch(0.9 0.025 86);
+  --muted-foreground: oklch(0.42 0.015 78);
+  --accent: oklch(0.86 0.22 126);
+  --accent-foreground: oklch(0.12 0.01 80);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.18 0.01 75);
+  --input: oklch(0.78 0.02 84);
+  --ring: oklch(0.48 0.245 264);
+  --sidebar: oklch(0.955 0.025 86);
+  --sidebar-foreground: oklch(0.18 0.01 75);
+  --sidebar-accent: oklch(0.9 0.025 86);
+  --sidebar-accent-foreground: oklch(0.18 0.01 75);
+  --sidebar-border: oklch(0.18 0.01 75);
+  --sidebar-ring: oklch(0.48 0.245 264);
+}
+
+.dark {
+  --primary: oklch(0.62 0.2 264);
+  --primary-foreground: oklch(0.985 0.02 96);
+  --sidebar-primary: oklch(0.62 0.2 264);
+  --sidebar-primary-foreground: oklch(0.985 0.02 96);
+  --background: oklch(0.14 0.005 75);
+  --foreground: oklch(0.92 0.014 86);
+  --card: oklch(0.19 0.008 75);
+  --card-foreground: oklch(0.92 0.014 86);
+  --popover: oklch(0.19 0.008 75);
+  --popover-foreground: oklch(0.92 0.014 86);
+  --secondary: oklch(0.24 0.01 75);
+  --secondary-foreground: oklch(0.86 0.015 86);
+  --muted: oklch(0.25 0.01 75);
+  --muted-foreground: oklch(0.74 0.018 86);
+  --accent: oklch(0.82 0.21 126);
+  --accent-foreground: oklch(0.12 0.01 80);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.62 0.2 264);
+  --chart-1: oklch(0.62 0.2 264);
+  --chart-2: oklch(0.82 0.21 126);
+  --chart-3: oklch(0.86 0.15 75);
+  --chart-4: oklch(0.55 0.16 28);
+  --chart-5: oklch(0.74 0.05 86);
+  --sidebar: oklch(0.19 0.008 75);
+  --sidebar-foreground: oklch(0.92 0.014 86);
+  --sidebar-accent: oklch(0.25 0.01 75);
+  --sidebar-accent-foreground: oklch(0.92 0.014 86);
+  --sidebar-border: oklch(1 0 0 / 16%);
+  --sidebar-ring: oklch(0.62 0.2 264);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Noto Sans KR", system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    background:
+      radial-gradient(circle at 22% 10%, rgba(37, 87, 255, 0.08), transparent 28rem),
+      linear-gradient(180deg, var(--lab-paper), var(--lab-paper-deep));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .display-font {
+    font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::selection {
+    background: var(--lab-lime);
+    color: var(--lab-ink);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .hero-shell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mix-blend-mode: screen;
+  }
+
+  .section-kicker {
+    @apply inline-flex border-2 border-black bg-white px-3 py-2 font-mono text-xs font-black uppercase tracking-[0.18em] text-blue-700 shadow-[4px_4px_0_#111];
+  }
+
+  .section-title {
+    @apply mt-5 text-4xl font-black leading-[0.96] tracking-[-0.055em] md:text-6xl;
+  }
+
+  .pipeline-grid {
+    @apply grid gap-4 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .pipeline-card {
+    @apply relative min-h-[260px] border-[3px] border-black bg-white p-6 shadow-[8px_8px_0_#111] transition duration-200 hover:-translate-y-1 hover:shadow-[12px_12px_0_#2557ff];
+  }
+
+  .pipeline-card::before {
+    content: "";
+    @apply absolute left-0 top-0 h-2 w-full bg-lime-300;
+  }
+
+  .project-card {
+    @apply grid overflow-hidden border-[3px] border-black bg-[var(--lab-paper)] shadow-[12px_12px_0_#111] transition duration-300 hover:-translate-y-1 hover:shadow-[14px_14px_0_#2557ff] lg:grid-cols-[1.05fr_0.95fr];
+  }
+
+  .icon-stamp {
+    @apply inline-flex h-12 w-12 items-center justify-center border-2 border-black bg-lime-300 text-black shadow-[4px_4px_0_#2557ff];
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
